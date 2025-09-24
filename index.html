@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html dir="/"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+
+    <title>WebCrypt — Online Encrypt Message</title>
+
+    <link rel="icon" type="image/icon" href="./favicon.ico">
+    <link rel="stylesheet" href="./dist/css/bootstrap.css">
+    <link rel="stylesheet" href="./dist/css/styles.css">
+
+    <script src="./dist/js/jquery.js"></script>
+    <script src="./dist/js/jquery.autosize.min.js"></script>
+    <script src="./dist/js/jquery.complexify.js"></script>
+    <script src="./dist/js/bootstrap.js"></script>
+    <script src="./dist/js/sjcl.js"></script>
+    <script src="./dist/js/app.js"></script>
+</head>
+<body style="" class="">
+
+<div class="container panels">
+
+    <nav class="navbar navbar-default" role="navigation">
+        <!-- Brand and toggle get grouped for better mobile display -->
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-ex1-collapse">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand" href="#">WebCrypt</a>
+        </div>
+
+        <!-- Collect the nav links, forms, and other content for toggling -->
+        <div class="collapse navbar-collapse navbar-ex1-collapse">
+            <ul class="nav navbar-nav">
+                <li class="active"><a href="#encryption">Encryption</a></li>
+                <li class=""><a href="#decryption">Decryption</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </div>
+        <!-- /.navbar-collapse -->
+    </nav>
+
+    
+
+    <form id="encrypt">
+        <div id="panel-encrypt" class="panel panel-default" style="display: block;">
+            <div class="panel-heading">
+                Message to encrypt
+
+                <div class="btn-group pull-right config-buttons">
+                    <button type="button" class="btn btn-link" data-toggle="modal" data-target="#modal-config">
+                        <i class="glyphicon glyphicon-cog"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="panel-body">
+                <textarea id="encrypt-text" class="form-control input-lg" rows="3" placeholder="Message to encrypt" style="overflow: hidden; overflow-wrap: break-word; resize: horizontal; height: 94px;"></textarea>
+                <br>
+
+                <div class="row">
+                    <div class="col-md-10 col-sm-8 col-xs-8">
+                        <div class="input-group input-group-lg password">
+                            <span class="input-group-btn">
+                                <button class="btn btn-info toggle" type="button" data-toggle="button">
+                                    <i class="glyphicon glyphicon-eye-close"></i>
+                                </button>
+                            </span>
+                            <input type="password" class="form-control input-lg" placeholder="Password">
+                            <input type="text" class="form-control input-lg" placeholder="Password" style="display: none;">
+                        </div>
+                    <div data-lastpass-icon-root="" style="position: relative !important; height: 0px !important; width: 0px !important; float: left !important;"><template shadowrootmode="closed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" data-lastpass-icon="true" style="position: absolute; cursor: pointer; height: 22px; max-height: 22px; width: 22px; max-width: 22px; top: -34px; left: 875.328px; z-index: 2; color: rgb(186, 192, 202);"><rect x="0.680176" y="0.763062" width="22.6392" height="22.4737" rx="4" fill="currentColor"></rect><path fill-rule="evenodd" clip-rule="evenodd" d="M19.7935 7.9516C19.7935 7.64414 20.0427 7.3949 20.3502 7.3949C20.6576 7.3949 20.9069 7.64414 20.9069 7.9516V16.0487C20.9069 16.3562 20.6576 16.6054 20.3502 16.6054C20.0427 16.6054 19.7935 16.3562 19.7935 16.0487V7.9516Z" fill="white"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M4.76288 13.6577C5.68525 13.6577 6.43298 12.9154 6.43298 11.9998C6.43298 11.0842 5.68525 10.3419 4.76288 10.3419C3.8405 10.3419 3.09277 11.0842 3.09277 11.9998C3.09277 12.9154 3.8405 13.6577 4.76288 13.6577Z" fill="white"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M10.3298 13.6577C11.2521 13.6577 11.9999 12.9154 11.9999 11.9998C11.9999 11.0842 11.2521 10.3419 10.3298 10.3419C9.4074 10.3419 8.65967 11.0842 8.65967 11.9998C8.65967 12.9154 9.4074 13.6577 10.3298 13.6577Z" fill="white"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M15.8964 13.6577C16.8188 13.6577 17.5665 12.9154 17.5665 11.9998C17.5665 11.0842 16.8188 10.3419 15.8964 10.3419C14.974 10.3419 14.2263 11.0842 14.2263 11.9998C14.2263 12.9154 14.974 13.6577 15.8964 13.6577Z" fill="white"></path></svg></template></div></div>
+                    <div id="password-strength-meter" class="col-md-2 col-sm-4 col-xs-4">
+                        <div class="progress">
+                            <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 1.91882%;">
+                            </div>
+                        </div>
+                        <span class="weak" style="display: inline;">Weak</span>
+                        <span class="mediocre" style="display: none;">Mediocre</span>
+                        <span class="strong" style="display: none;">Strong</span>
+                    </div>
+                </div>
+
+                <div class="password-hint" style="display: none;">
+                    <br>
+                    <textarea id="password-hint-text" class="form-control" rows="1" placeholder="Password hint" style="overflow: hidden; overflow-wrap: break-word; resize: horizontal; height: 34px;"></textarea>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button class="btn btn-primary btn-lg" type="submit">Encrypt</button>
+
+                <div class="btn-group pull-right">
+                    <button type="button" class="btn btn-link btn-lg password-hint-toggle" title="Add password hint" data-title="Remove password hint">
+                        <i class="glyphicon glyphicon-comment"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+
+
+    <div id="panel-encrypt-done" class="panel panel-default" style="display: none;">
+        <div class="panel-heading">Your message has been encrypted</div>
+        <div class="panel-body">
+
+            <div id="by-url" style="">
+                <p>
+                    <span class="label label-info">Info</span>
+                    Copy and send this link. Password do not share the same channel as the link.
+                </p>
+
+                <div class="hidden-xs">
+                    <div class="input-group">
+                        <span class="input-group-addon"><i class="glyphicon glyphicon-link"></i></span>
+                        <input id="send-url" type="text" class="form-control" value="" readonly="readonly">
+                    </div>
+                </div>
+                <a id="send-url-link" class="btn btn-default visible-xs" href="#E255c07/Lv9itw/aqUuGbw.TdNly7Nmzkw./JyfZ3l5Al2E">#E255c07/Lv9itw/aqUuGbw.TdNly7Nmzkw./JyfZ3l5Al2E</a>
+            </div>
+
+            <div id="by-text" style="display: none;">
+                <p>
+                    <span class="label label-info">Info</span>
+                    Copy and send this text. Password do not share the same channel as the text.
+                </p>
+                <textarea id="send-text" class="form-control" rows="6" style="overflow: hidden; overflow-wrap: break-word; resize: horizontal; height: 34px;"></textarea>
+            </div>
+
+        </div>
+        <div class="panel-footer">
+            <a class="btn btn-default" href="#encryption">Encrypt new message</a>
+        </div>
+    </div>
+
+    <div id="panel-decrypt" class="panel panel-default" style="display: none;">
+        <div class="panel-heading">Message to decrypt</div>
+
+        <div class="panel-body">
+            <textarea id="decrypt-text" class="form-control" rows="3" placeholder="Message to decrypt" style="overflow: hidden; overflow-wrap: break-word; resize: horizontal; height: 34px;"></textarea>
+        </div>
+
+        <div class="panel-footer">
+            <button id="show-modal-decrypt" class="btn btn-primary btn-lg" type="button">Decrypt</button>
+        </div>
+    </div>
+
+    <div id="panel-decrypt-done" class="panel panel-default" style="display: none;">
+        <div class="panel-heading">Your message has been decrypted</div>
+        <div id="decrypted-text" class="panel-body message">1</div>
+        <div class="panel-footer">
+            <a class="btn btn-default" href="#encryption">Encrypt new message</a>
+        </div>
+    </div>
+
+    <form id="decrypt">
+        <div class="modal fade" id="modal-decrypt" tabindex="-1" role="dialog" aria-hidden="true" style="display: none;">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                        <h4 class="modal-title">Enter the password</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="hint"></div>
+
+                        <div class="input-group input-group-lg password">
+                            <span class="input-group-btn">
+                                <button class="btn btn-info toggle" type="button" data-toggle="button">
+                                    <i class="glyphicon glyphicon-eye-close"></i>
+                                </button>
+                            </span>
+                            <input type="password" class="form-control input-lg" placeholder="Password">
+                            <input type="text" class="form-control input-lg" placeholder="Password" style="display: none;">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary btn-lg">Decrypt</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="modal fade" id="modal-error" tabindex="-1" role="dialog" aria-hidden="true" style="display: none;">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="alert alert-danger">
+                        <strong>Unable to decrypt the message.</strong><br>
+                        Perhaps it is damaged or the wrong password.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default btn-lg" data-dismiss="modal">Try again</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="panel-about" class="panel panel-primary" style="display: none;">
+        <div class="panel-heading">About WebCrypt</div>
+
+        <div class="panel-body">
+            <p>
+    <strong>WebCrypt</strong> is an open source software to encrypt messages in the browser.
+</p>
+
+<p>
+    WebCrypt is a fully secure way to transfer sensitive data, as no messages are stored on the server and
+    encryption does not require any data to be transmitted to the server, 
+    the whole encryption process is happening in your browser.
+</p>
+
+<p>
+    WebCrypt is open and licensed under the <a href="https://www.gnu.org/licenses/gpl.html">GNU GPL</a>. It
+    is based on great <a href="http://bitwiseshiftleft.github.io/sjcl/">Stanford Javascript Crypto
+    Library</a>
+    and hosted on <a href="https://github.com/elfet/webcrypt">GitHub</a> Pages.
+</p>
+
+        </div>
+    </div>
+
+    <form id="config">
+        <div class="modal fade" id="modal-config" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                        <h4 class="modal-title">Configuration</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="hidden" name="isDefault" value="false">
+
+                                <h4>Key Derivation</h4>
+                                <p class="explanation">
+                                    This key is computed from your password, salt and strengthening factor.
+                                    Salt adds more variability to your key, and prevents attackers
+                                    from using <a href="http://en.wikipedia.org/wiki/Rainbow_table">rainbow tables</a> to attack it.
+                                </p>
+
+                                <div class="form-group">
+                                    <label for="iter">Strengthen by a factor of:</label>
+                                    <input type="number" name="iter" class="form-control" value="1000">
+                                    <span class="help-block">
+                                        Strengthening makes it slower to compute the key corresponding to your password. This makes it take much longer for an attacker to guess it.
+                                    </span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="ks">Key size:</label>
+                                    <select class="form-control" name="ks">
+                                        <option value="128" selected="">128</option>
+                                        <option value="192">192</option>
+                                        <option value="256">256</option>
+                                    </select>
+                                    <span class="help-block">
+                                        128 bits should be secure enough, but you can generate a longer key if you wish.
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <h4>Cipher Parameters</h4>
+                                <p class="explanation">
+                                    SJCL encrypts your data with the <a href="http://en.wikipedia.org/wiki/Advanced_Encryption_Standard"><acronym title="Advanced Encryption Standard">AES</acronym></a> block cipher.
+                                </p>
+
+                                <div class="form-group">
+                                    <label for="mode">Cipher mode:</label>
+                                    <select class="form-control" name="mode">
+                                        <option value="ccm" selected="">CCM</option>
+                                        <option value="ocb2">OCB2</option>
+                                    </select>
+                                    <span class="help-block">
+                                        The cipher mode is a standard for how to use AES and other
+                                        algorithms to encrypt and authenticate your message.
+                                        <a href="http://en.wikipedia.org/wiki/OCB_mode">OCB2 mode</a>
+                                        is slightly faster and has more features, but
+                                        <a href="http://en.wikipedia.org/wiki/CCM_mode">CCM mode</a> has wider
+                                        support because it is not patented.
+                                    </span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="ts">Authentication strength:</label>
+                                    <select class="form-control" name="ts">
+                                        <option value="64" selected="">64</option>
+                                        <option value="96">96</option>
+                                        <option value="128">128</option>
+                                    </select>
+                                    <span class="help-block">
+                                        SJCL adds a an authentication tag to your message to make sure nobody changes it. The longer the authentication tag, the harder it is for somebody to change your encrypted message without you noticing. 64 bits is probably enough.
+                                    </span>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-info">Save</button>
+                        <button type="reset" class="btn btn-default">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+</div>
+
+<div class="container">
+
+    <div id="panel-info" class="panel panel-default">
+
+        <div class="panel-body">
+            <table class="features">
+                <tbody><tr>
+                    <td><i class="glyphicon glyphicon-ok"></i></td>
+                    <td>Open Source</td>
+                </tr>
+                <tr>
+                    <td><i class="glyphicon glyphicon-ok"></i></td>
+                    <td>Nothing is stored on the server</td>
+                </tr>
+                <tr>
+                    <td><i class="glyphicon glyphicon-ok"></i></td>
+                    <td>Nothing is transmitted to the server</td>
+                </tr>
+            </tbody></table>
+        </div>
+    </div>
+
+    <div class="lang">
+        <a href="http://dokxpi.github.io/webcrypt">English</a>
+        <a href="http://dokxpi.github.io/webcrypt/es">Español</a>
+        <a href="http://dokxpi.github.io/webcrypt/fr">Français</a>
+        <a href="http://dokxpi.github.io/webcrypt/ru">Русский</a>
+        <a href="http://dokxpi.github.io/webcrypt/cn">中文</a>
+        <a href="http://dokxpi.github.io/webcrypt/ar">العربية</a>
+    </div>
+
+</div>
+</body>
+</html>
